@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Pleb",
+  "scopeName": "source.pleb",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#numbers" },
+    { "include": "#declarations" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.pleb", "match": "#.*$" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.pleb",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.pleb", "match": "\\\\[\"\\\\]" },
+            { "name": "invalid.illegal.escape.pleb", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.pleb",
+          "match": "\\b(if|else|for|return|break|continue|in|case|match|cases|induct|done|auto)\\b"
+        },
+        {
+          "name": "keyword.declaration.pleb",
+          "match": "\\b(func|struct|choice|type|const|import|law|proof|mut)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.primitive.pleb",
+          "match": "\\b(int|float|bool|byte|str|err|list|map|opt|channel|handle|unit|Duration|json)\\b"
+        },
+        {
+          "name": "entity.name.type.pleb",
+          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "name": "constant.language.pleb", "match": "\\b(true|false|noerr|error)\\b" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.hex.pleb", "match": "\\b0x[0-9a-fA-F]+\\b" },
+        { "name": "constant.numeric.float.pleb", "match": "\\b[0-9]+\\.[0-9]+([eE][+-]?[0-9]+)?\\b" },
+        { "name": "constant.numeric.integer.pleb", "match": "\\b[0-9]+\\b" }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "entity.name.function.pleb",
+          "match": "(?<=\\bfunc\\s)[a-z_][a-zA-Z0-9_]*"
+        },
+        {
+          "name": "entity.name.function.law.pleb",
+          "match": "(?<=\\blaw\\s)[a-z_][a-zA-Z0-9_]*"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.pleb", "match": "(:=|=>|::|==|!=|<=|>=|&&|\\|\\||[+\\-*/%<>=!&])" }
+      ]
+    }
+  }
+}

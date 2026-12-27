@@ -1,0 +1,78 @@
+{
+  "name": "pleb-vscode",
+  "displayName": "Pleb Language",
+  "description": "Language support for Pleb: syntax highlighting, pleb lsp integration, CLI fallback diagnostics and formatting, and Run pleb test CodeLens.",
+  "version": "0.1.0",
+  "publisher": "pleblang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pleblang/pleb-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:pleb"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "pleb",
+        "aliases": ["Pleb", "pleb"],
+        "extensions": [".pleb"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pleb",
+        "scopeName": "source.pleb",
+        "path": "./syntaxes/pleb.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "pleb.runTest",
+        "title": "Pleb: Run pleb test"
+      },
+      {
+        "command": "pleb.formatDocument",
+        "title": "Pleb: Format Document"
+      },
+      {
+        "command": "pleb.restartServer",
+        "title": "Pleb: Restart Language Server"
+      }
+    ],
+    "configuration": {
+      "title": "Pleb",
+      "properties": {
+        "pleb.path": {
+          "type": "string",
+          "default": "pleb",
+          "description": "Path to the pleb compiler binary."
+        },
+        "pleb.enableLsp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use the in-binary `pleb lsp` language server when available (falls back to `pleb check --format json` and `pleb fmt`)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "bun --bun ./node_modules/.bin/tsc --noEmit && bun build src/extension.ts --outfile out/extension.js --external vscode --target node --format cjs",
+    "test": "bun test",
+    "package": "bun --bun ./node_modules/.bin/vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}
