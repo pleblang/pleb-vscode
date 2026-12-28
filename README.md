@@ -32,6 +32,8 @@ bun run package
 
 ## Ecosystem
 
+- [pleblang.org](https://pleblang.org) — official documentation, `/pkg/` portal, and `/llms.txt`
+- [play.pleblang.org](https://play.pleblang.org) — interactive browser playground
 - [pleb](https://github.com/pleblang/pleb) — self-hosted compiler, `pleb lsp`, and standard library
 - [pleb-examples](https://github.com/pleblang/pleb-examples) — 6 runnable example tracks with Lean `4.34.0` replay CI
 - [tree-sitter-pleb](https://github.com/pleblang/tree-sitter-pleb) — Tree-sitter grammar and editor queries
