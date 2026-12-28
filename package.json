@@ -2,7 +2,7 @@
   "name": "pleb-vscode",
   "displayName": "Pleb Language",
   "description": "Language support for Pleb: syntax highlighting, pleb lsp integration, CLI fallback diagnostics and formatting, and Run pleb test CodeLens.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "pleblang",
   "license": "MIT",
   "repository": {

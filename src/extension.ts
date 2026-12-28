@@ -44,11 +44,19 @@ async function startClient(context: vscode.ExtensionContext): Promise<void> {
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
   context.subscriptions.push(
     vscode.languages.registerCodeLensProvider({ language: "pleb" }, new PlebCodeLensProvider()),
-    vscode.commands.registerCommand("pleb.runTest", (filePath?: string) => {
+    vscode.commands.registerCommand("pleb.runTest", async (filePath?: string, targetName?: string) => {
       const target = filePath || vscode.window.activeTextEditor?.document.uri.fsPath || ".";
-      const terminal = vscode.window.createTerminal("Pleb Test");
-      terminal.show();
-      terminal.sendText(`${getPlebPath()} test "${target}"`);
+      const label = targetName ? `test (${targetName})` : "test";
+      const execution = new vscode.ProcessExecution(getPlebPath(), ["test", target]);
+      const task = new vscode.Task(
+        { type: "pleb" },
+        vscode.TaskScope.Workspace,
+        label,
+        "pleb",
+        execution,
+      );
+      task.presentationOptions = { reveal: vscode.TaskRevealKind.Always, focus: false, clear: true };
+      await vscode.tasks.executeTask(task);
     }),
     vscode.commands.registerCommand("pleb.formatDocument", async () => {
       const doc = vscode.window.activeTextEditor?.document;

@@ -2,6 +2,18 @@
 
 VS Code, Cursor, and OpenVSX extension for the [Pleb programming language](https://github.com/pleblang/pleb).
 
+## Install
+
+Download `pleb-vscode-1.0.0.vsix` from [GitHub Releases](https://github.com/pleblang/pleb-vscode/releases) and install in VS Code or Cursor:
+
+```sh
+code --install-extension pleb-vscode-1.0.0.vsix
+# or for Cursor:
+cursor --install-extension pleb-vscode-1.0.0.vsix
+```
+
+Ensure `pleb` is on your `PATH` (or set `"pleb.path"` in editor settings).
+
 ## Features
 
 - TextMate syntax highlighting (`syntaxes/pleb.tmLanguage.json`) and `#` comment / bracket / folding rules (`language-configuration.json`)
@@ -21,9 +33,9 @@ bun run package
 ## Ecosystem
 
 - [pleb](https://github.com/pleblang/pleb) — self-hosted compiler, `pleb lsp`, and standard library
+- [pleb-examples](https://github.com/pleblang/pleb-examples) — 6 runnable example tracks with Lean `4.34.0` replay CI
 - [tree-sitter-pleb](https://github.com/pleblang/tree-sitter-pleb) — Tree-sitter grammar and editor queries
 - [pleb-mcp](https://github.com/pleblang/pleb-mcp) — official MCP server and coding-agent skill
-- [pleb-playground](https://github.com/pleblang/pleb-playground) — containerized interactive playground
 
 ## License
 
