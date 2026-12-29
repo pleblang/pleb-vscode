@@ -4,12 +4,12 @@ VS Code, Cursor, and OpenVSX extension for the [Pleb programming language](https
 
 ## Install
 
-Download `pleb-vscode-1.0.0.vsix` from [GitHub Releases](https://github.com/pleblang/pleb-vscode/releases) and install in VS Code or Cursor:
+Download `pleb-vscode-0.9.0.vsix` from [GitHub Releases](https://github.com/pleblang/pleb-vscode/releases) and install in VS Code or Cursor:
 
 ```sh
-code --install-extension pleb-vscode-1.0.0.vsix
+code --install-extension pleb-vscode-0.9.0.vsix
 # or for Cursor:
-cursor --install-extension pleb-vscode-1.0.0.vsix
+cursor --install-extension pleb-vscode-0.9.0.vsix
 ```
 
 Ensure `pleb` is on your `PATH` (or set `"pleb.path"` in editor settings).

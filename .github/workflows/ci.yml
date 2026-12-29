@@ -3,11 +3,14 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -15,3 +18,12 @@ jobs:
       - run: bun run compile
       - run: bun test
       - run: bunx @vscode/vsce package --no-dependencies
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          vsix=$(ls pleb-vscode-*.vsix | head -n 1)
+          gh release create "$GITHUB_REF_NAME" "$vsix" \
+            --title "pleb-vscode $GITHUB_REF_NAME" \
+            --notes "Official Pleb Language extension for VS Code and Cursor (pleb lsp integration, CLI fallback diagnostics & pleb fmt, TextMate grammar, and Run pleb test CodeLens)."
